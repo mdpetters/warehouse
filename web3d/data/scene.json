@@ -1,0 +1,797 @@
+{
+ "Lx": 36000.0,
+ "Ly": 20000.0,
+ "terrain": {
+  "file": "terrain.bin",
+  "nx": 901,
+  "ny": 501,
+  "dx": 40.0,
+  "zmax": 466.2833251953125
+ },
+ "buildings": {
+  "file": "buildings.bin",
+  "nv": 568160,
+  "nt": 797120
+ },
+ "maps": {
+  "roads": "tex_roads.jpg",
+  "emissions": "tex_emissions.png",
+  "sources": "tex_sources.png",
+  "flux20": "tex_flux20.png",
+  "flux100": "tex_flux100.png"
+ },
+ "legends": {
+  "roads": {
+   "kind": "cat",
+   "title": "Land cover, roads and buildings as in the model (warehouse sites brown)",
+   "entries": [
+    [
+     "developed, open space",
+     "#ece4d4"
+    ],
+    [
+     "developed, low",
+     "#e3d6c3"
+    ],
+    [
+     "developed, medium",
+     "#d8c7b2"
+    ],
+    [
+     "developed, high",
+     "#cbb7a2"
+    ],
+    [
+     "shrub",
+     "#dcd9b4"
+    ],
+    [
+     "grassland",
+     "#e6e2bc"
+    ],
+    [
+     "pasture",
+     "#d9e2b0"
+    ],
+    [
+     "wetland",
+     "#b9d3c8"
+    ],
+    [
+     "freeway",
+     "#c8452c"
+    ],
+    [
+     "primary road",
+     "#e08a2c"
+    ],
+    [
+     "secondary road",
+     "#e8b84a"
+    ],
+    [
+     "minor road",
+     "#9c978f"
+    ],
+    [
+     "rail",
+     "#5e3c7a"
+    ],
+    [
+     "runway / taxiway",
+     "#8e8a84"
+    ]
+   ],
+   "buildings": [
+    [
+     "warehouse-site building",
+     "#b07a4f"
+    ],
+    [
+     "other building",
+     "#9a9fa8"
+    ]
+   ],
+   "note": "NLCD 2021 land cover, OpenStreetMap roads"
+  },
+  "emissions": {
+   "kind": "cont",
+   "log": true,
+   "vmin": 0.03641292,
+   "vmax": 36.41292,
+   "cmap": "inferno_r",
+   "title": "NOx emission, all source groups, 12:00-15:00 PDT mean (domain total 8.2 t/day as NO2)",
+   "label": "mg m\u207b\u00b2 h\u207b\u00b9 (NO\u2082-equivalent)",
+   "points": [
+    [
+     "NEI point source (stack)",
+     "#00a6c8",
+     ""
+    ]
+   ],
+   "stops": [
+    "#fcfea4",
+    "#f5d745",
+    "#fba40a",
+    "#f37719",
+    "#dc5039",
+    "#ba3655",
+    "#932567",
+    "#6a176e",
+    "#410967",
+    "#160b39",
+    "#000003"
+   ]
+  },
+  "sources": {
+   "kind": "cat",
+   "title": "Largest NOx source group in each 20 m model cell",
+   "entries": [
+    [
+     "warehouse sites (idling, yard trucks) (18% of area emission)",
+     "#b2182b"
+    ],
+    [
+     "warehouse access traffic (14% of area emission)",
+     "#ef8a62"
+    ],
+    [
+     "freeway heavy-duty trucks (13% of area emission)",
+     "#2166ac"
+    ],
+    [
+     "other road traffic (37% of area emission)",
+     "#67a9cf"
+    ],
+    [
+     "airport (aircraft, GSE) (5% of area emission)",
+     "#1b7837"
+    ],
+    [
+     "rail (14% of area emission)",
+     "#762a83"
+    ]
+   ],
+   "points": [
+    [
+     "NEI point source (stack)",
+     "#00a6c8",
+     ""
+    ]
+   ],
+   "note": "12-15 PDT; shares exclude stack emissions"
+  },
+  "flux20": {
+   "kind": "div",
+   "vmin": 0.01,
+   "vmax": 10.0,
+   "pos_cmap": "inferno_r",
+   "neg_cmap": "Blues",
+   "title": "NOx eddy flux at 20 m above ground, 13:00-15:00 PDT mean (all source tracers, 100 m cells)",
+   "label": "mg m\u207b\u00b2 h\u207b\u00b9 (NO\u2082-equivalent)",
+   "note": "What an eddy-covariance tower measures: w'c' with the 30 min mean <w><c> removed, plus the subgrid flux; mean of 4 windows. Upward on the emission colour scale; downward in blue; grey: |F| < 0.01. Upward 90% of cells, downward 2%; interior-mean flux 0.63 mg m\u207b\u00b2 h\u207b\u00b9.",
+   "pos_stops": [
+    "#fcfea4",
+    "#f5d745",
+    "#fba40a",
+    "#f37719",
+    "#dc5039",
+    "#ba3655",
+    "#932567",
+    "#6a176e",
+    "#410967",
+    "#160b39",
+    "#000003"
+   ],
+   "neg_stops": [
+    "#a6cde3",
+    "#8dc0dd",
+    "#73b2d7",
+    "#5ca3d0",
+    "#4694c7",
+    "#3484bf",
+    "#2373b6",
+    "#1562a9",
+    "#08529c",
+    "#084083",
+    "#08306b"
+   ]
+  },
+  "flux100": {
+   "kind": "div",
+   "vmin": 0.01,
+   "vmax": 10.0,
+   "pos_cmap": "inferno_r",
+   "neg_cmap": "Blues",
+   "title": "NOx eddy flux at 100 m above ground, 13:00-15:00 PDT mean (all source tracers, 100 m cells)",
+   "label": "mg m\u207b\u00b2 h\u207b\u00b9 (NO\u2082-equivalent)",
+   "note": "What an eddy-covariance tower measures: w'c' with the 30 min mean <w><c> removed, plus the subgrid flux; mean of 4 windows. Upward on the emission colour scale; downward in blue; grey: |F| < 0.01. Upward 92% of cells, downward 4%; interior-mean flux 0.54 mg m\u207b\u00b2 h\u207b\u00b9.",
+   "pos_stops": [
+    "#fcfea4",
+    "#f5d745",
+    "#fba40a",
+    "#f37719",
+    "#dc5039",
+    "#ba3655",
+    "#932567",
+    "#6a176e",
+    "#410967",
+    "#160b39",
+    "#000003"
+   ],
+   "neg_stops": [
+    "#a6cde3",
+    "#8dc0dd",
+    "#73b2d7",
+    "#5ca3d0",
+    "#4694c7",
+    "#3484bf",
+    "#2373b6",
+    "#1562a9",
+    "#08529c",
+    "#084083",
+    "#08306b"
+   ]
+  }
+ },
+ "markers": [
+  {
+   "label": "AQS I-10 near-road",
+   "x": 20500,
+   "y": 12800,
+   "z": 58.696054409470264,
+   "kind": "aqs"
+  },
+  {
+   "label": "AQS SR-60 near-road",
+   "x": 12000,
+   "y": 8800,
+   "z": 63.94591020943585,
+   "kind": "aqs"
+  },
+  {
+   "label": "AQS Fontana",
+   "x": 23600,
+   "y": 16400,
+   "z": 72.84127981311167,
+   "kind": "aqs"
+  },
+  {
+   "label": "AQS Mira Loma",
+   "x": 23500,
+   "y": 4900,
+   "z": 62.237452334548834,
+   "kind": "aqs"
+  },
+  {
+   "label": "AQS Rubidoux",
+   "x": 30600,
+   "y": 5200,
+   "z": 78.52615795071006,
+   "kind": "aqs"
+  },
+  {
+   "label": "warehouse core 1",
+   "x": 20950,
+   "y": 12690,
+   "z": 60.260402211702385,
+   "kind": "tower"
+  },
+  {
+   "label": "warehouse core 2",
+   "x": 20130,
+   "y": 9490,
+   "z": 56.664926241728566,
+   "kind": "tower"
+  },
+  {
+   "label": "ONT airport",
+   "x": 13512.722749121021,
+   "y": 11535.345715353265,
+   "z": 59.61540130111271,
+   "kind": "place"
+  }
+ ],
+ "stacks": [
+  [
+   13448.77,
+   8501.0,
+   71.61
+  ],
+  [
+   17444.19,
+   9131.47,
+   71.63
+  ],
+  [
+   6110.66,
+   1800.9,
+   85.29
+  ],
+  [
+   34207.12,
+   2367.46,
+   127.48
+  ],
+  [
+   34083.09,
+   6981.87,
+   84.04
+  ],
+  [
+   14253.03,
+   14270.42,
+   71.46
+  ],
+  [
+   13803.45,
+   11529.4,
+   68.11
+  ],
+  [
+   5632.87,
+   3284.19,
+   78.51
+  ],
+  [
+   14963.48,
+   15383.72,
+   77.01
+  ],
+  [
+   19417.01,
+   16168.71,
+   79.52
+  ],
+  [
+   4924.01,
+   3371.01,
+   79.23
+  ],
+  [
+   21051.52,
+   7065.58,
+   67.88
+  ],
+  [
+   28803.67,
+   13316.46,
+   93.33
+  ],
+  [
+   34462.67,
+   3187.26,
+   116.83
+  ],
+  [
+   20756.5,
+   9324.66,
+   66.54
+  ],
+  [
+   10137.01,
+   16496.08,
+   117.08
+  ],
+  [
+   20736.32,
+   10073.22,
+   66.66
+  ],
+  [
+   21870.98,
+   12339.49,
+   70.35
+  ],
+  [
+   5954.4,
+   4265.6,
+   76.44
+  ],
+  [
+   35078.69,
+   11425.68,
+   57.94
+  ],
+  [
+   20161.54,
+   12233.75,
+   67.84
+  ],
+  [
+   33985.61,
+   7088.68,
+   83.31
+  ],
+  [
+   27390.91,
+   707.57,
+   128.3
+  ],
+  [
+   22444.41,
+   12972.01,
+   71.91
+  ],
+  [
+   22893.3,
+   13853.33,
+   74.78
+  ],
+  [
+   20167.55,
+   16139.28,
+   77.56
+  ],
+  [
+   17271.17,
+   16299.99,
+   82.94
+  ],
+  [
+   4960.78,
+   17232.74,
+   142.1
+  ],
+  [
+   20790.86,
+   8821.07,
+   67.12
+  ],
+  [
+   21651.03,
+   15769.13,
+   75.2
+  ],
+  [
+   18330.36,
+   16170.05,
+   80.03
+  ],
+  [
+   19146.24,
+   10311.01,
+   67.74
+  ],
+  [
+   21071.25,
+   9500.47,
+   65.68
+  ],
+  [
+   34835.12,
+   11701.55,
+   60.6
+  ],
+  [
+   20448.67,
+   14805.0,
+   73.58
+  ],
+  [
+   14404.18,
+   17094.58,
+   88.82
+  ],
+  [
+   26211.39,
+   11608.06,
+   82.8
+  ],
+  [
+   3994.96,
+   4346.49,
+   78.14
+  ],
+  [
+   18355.54,
+   11700.05,
+   69.05
+  ],
+  [
+   23344.46,
+   13808.11,
+   75.3
+  ],
+  [
+   23579.12,
+   5613.85,
+   67.12
+  ],
+  [
+   4520.79,
+   18174.97,
+   160.92
+  ],
+  [
+   25600.88,
+   11905.8,
+   80.9
+  ],
+  [
+   6661.2,
+   1855.92,
+   85.69
+  ],
+  [
+   27173.06,
+   1173.12,
+   112.82
+  ],
+  [
+   20088.4,
+   14714.83,
+   73.24
+  ],
+  [
+   17968.29,
+   15742.88,
+   78.76
+  ],
+  [
+   9214.71,
+   6431.1,
+   78.89
+  ],
+  [
+   20068.84,
+   14857.97,
+   72.37
+  ],
+  [
+   17481.79,
+   12300.33,
+   70.75
+  ],
+  [
+   6002.54,
+   5807.7,
+   76.09
+  ],
+  [
+   26387.15,
+   16805.47,
+   97.6
+  ],
+  [
+   17122.7,
+   15704.8,
+   80.65
+  ],
+  [
+   11104.61,
+   9538.54,
+   75.82
+  ],
+  [
+   33758.35,
+   12522.81,
+   72.41
+  ],
+  [
+   34644.89,
+   8368.04,
+   77.33
+  ],
+  [
+   19155.8,
+   14813.08,
+   76.01
+  ],
+  [
+   18946.01,
+   10620.99,
+   69.93
+  ],
+  [
+   12061.16,
+   10949.84,
+   73.14
+  ],
+  [
+   25567.67,
+   16318.0,
+   92.25
+  ],
+  [
+   24546.55,
+   15929.12,
+   84.96
+  ],
+  [
+   28852.18,
+   1611.59,
+   114.2
+  ],
+  [
+   20713.76,
+   12448.69,
+   69.37
+  ],
+  [
+   20726.11,
+   7080.2,
+   69.84
+  ],
+  [
+   35515.37,
+   9905.05,
+   49.87
+  ],
+  [
+   1616.85,
+   12029.88,
+   69.55
+  ],
+  [
+   14783.31,
+   10356.11,
+   65.29
+  ],
+  [
+   14902.57,
+   9050.98,
+   67.38
+  ],
+  [
+   17502.84,
+   12166.38,
+   69.94
+  ],
+  [
+   19823.47,
+   10613.94,
+   65.69
+  ],
+  [
+   21158.49,
+   9956.87,
+   67.05
+  ],
+  [
+   13908.61,
+   15630.44,
+   77.86
+  ],
+  [
+   19052.45,
+   11950.7,
+   69.13
+  ],
+  [
+   25443.03,
+   11296.67,
+   81.29
+  ],
+  [
+   24732.85,
+   12184.82,
+   78.54
+  ],
+  [
+   14026.37,
+   15574.31,
+   78.04
+  ],
+  [
+   7328.64,
+   12026.1,
+   88.16
+  ],
+  [
+   25759.98,
+   12569.48,
+   82.76
+  ],
+  [
+   23948.38,
+   15843.25,
+   82.85
+  ],
+  [
+   18077.42,
+   10833.43,
+   68.57
+  ]
+ ],
+ "plume": {
+  "levels": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "colors": [
+   "#fdd49e",
+   "#f16913",
+   "#7f2704"
+  ],
+  "units": "ppb",
+  "what": "NOx excess from the district's sources (sum of the 7 source tracers, NO2-eq), 100 m block means",
+  "times": [
+   {
+    "time": 5400,
+    "label": "13:30 PDT",
+    "meshes": [
+     {
+      "file": "plume_t5400_0.bin",
+      "nv": 100835,
+      "nt": 200000
+     },
+     {
+      "file": "plume_t5400_1.bin",
+      "nv": 100731,
+      "nt": 200000
+     },
+     {
+      "file": "plume_t5400_2.bin",
+      "nv": 48764,
+      "nt": 95920
+     }
+    ]
+   },
+   {
+    "time": 7200,
+    "label": "14:00 PDT",
+    "meshes": [
+     {
+      "file": "plume_t7200_0.bin",
+      "nv": 100682,
+      "nt": 200000
+     },
+     {
+      "file": "plume_t7200_1.bin",
+      "nv": 100801,
+      "nt": 199999
+     },
+     {
+      "file": "plume_t7200_2.bin",
+      "nv": 71787,
+      "nt": 141924
+     }
+    ]
+   },
+   {
+    "time": 9000,
+    "label": "14:30 PDT",
+    "meshes": [
+     {
+      "file": "plume_t9000_0.bin",
+      "nv": 101054,
+      "nt": 199999
+     },
+     {
+      "file": "plume_t9000_1.bin",
+      "nv": 100684,
+      "nt": 200000
+     },
+     {
+      "file": "plume_t9000_2.bin",
+      "nv": 91420,
+      "nt": 181060
+     }
+    ]
+   },
+   {
+    "time": 10800,
+    "label": "15:00 PDT",
+    "meshes": [
+     {
+      "file": "plume_t10800_0.bin",
+      "nv": 101033,
+      "nt": 199998
+     },
+     {
+      "file": "plume_t10800_1.bin",
+      "nv": 100694,
+      "nt": 199998
+     },
+     {
+      "file": "plume_t10800_2.bin",
+      "nv": 56452,
+      "nt": 110872
+     }
+    ]
+   }
+  ]
+ }
+}
